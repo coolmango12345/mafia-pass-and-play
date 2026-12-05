@@ -1,0 +1,16 @@
+{
+  "name": "mafia-pass-and-play",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pass-and-play Mafia party game for one phone",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
