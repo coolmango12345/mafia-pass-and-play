@@ -1,2 +1,10 @@
+# Installed packages and build output (recreated by "npm install" and "npm run build")
 node_modules/
 dist/
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

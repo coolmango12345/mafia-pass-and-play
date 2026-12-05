@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Noir theme: charcoal ground, light through venetian blinds, vignette at the edges. */
+:root{color-scheme:dark}
+html,body,#root{height:100%}
+body{margin:0;background:#0c0d10;color:#f1f5f9;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(-28deg,rgba(255,255,255,.028) 0 22px,transparent 22px 58px),radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(0,0,0,.65) 100%)}
+#root{position:relative;z-index:1}
+.font-display{font-family:"Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-wrap:balance}
+button{touch-action:manipulation}
+#boot{display:grid;place-items:center;height:100%;color:#94a3b8;font-size:18px}

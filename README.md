@@ -1,53 +1,52 @@
 # Mafia Pass-and-Play
 
-A Mafia (Werewolf) party game for 4 to 15 players sharing one phone. The app acts as the moderator. It runs entirely in the browser, with no server and no accounts.
+A pass-and-play Mafia party game for one phone and 4 to 15 players. The app is the moderator. Players take turns with the phone at night, then everyone argues, votes and tries to find the Mafia before they take over the town.
 
-`index.html` is the complete game in one self-contained file. To play, open it in any phone or desktop browser, or host it anywhere that serves static files.
+**Play it:** https://coolmango12345.github.io/mafia-pass-and-play/
 
-## How a round works
+## How to play
 
-1. **Setup.** Add player names, or use a quick-fill preset. Set role counts by hand or tap Auto-balance. The list order is the order the phone is passed around the circle.
-2. **Role reveal.** Before each turn, a blank "Pass the phone to [name]" screen appears. Each player then sees their role privately. Mafia members also see who their teammates are.
-3. **Night.** Every living player takes a turn with the phone, so no one can tell who has a power.
-   - **Mafia:** While two or more Mafia are alive, each casts 2 votes, and can put both on one player. The player with the most votes is killed. If there is a tie, the phone goes around once more, and each Mafia member gives 1 vote to one of the tied players. If it is still tied, no one is killed. A lone surviving Mafia member simply picks one target.
-   - **Doctor:** Protects one player. Self-protection is allowed. An optional rule stops the Doctor protecting the same person two nights in a row.
-   - **Detective:** Investigates one player and immediately sees MAFIA or NOT MAFIA.
-   - **Villager, Hunter, Joker:** Leave an anonymous suspicion note.
-   - Every night turn has a minimum hold before Done unlocks. The default is 5 seconds and can be changed under House rules, Advanced.
-4. **Morning.** The phone goes in the middle. The app reveals who died, or says that no one did. It also shows an anonymous night recap and the "town mood" from the suspicion notes.
-5. **Day.** A discussion timer with Pause, +30s and Skip, plus a list of who is alive and who has been eliminated.
-6. **Vote.** Either a group decision on one screen, or a secret ballot passed around the circle. Ties go back to the group.
-7. **Win check.** The town wins when no Mafia remain. The Mafia wins when they equal or outnumber everyone else. The Joker wins alone if voted out by day. The game over screen shows every role and a night-by-night game log.
+1. Add the players' names in the order you are sitting. Set the role counts, or tap Auto-balance, then choose the house rules and tap Deal roles and start.
+2. Pass the phone around. Each player taps to see their role privately, then hides it and passes on. Mafia members also see who their teammates are.
+3. **Night.** The phone goes to every living player in turn, so no one can tell who has a power.
+   - **Mafia:** While two or more Mafia are alive, each casts 2 votes, and both can go on one player. The player with the most votes is killed. If there is a tie, the phone goes around once more and each Mafia member gives 1 vote to one of the tied players. If it is still tied, no one dies. A lone surviving Mafia member simply picks one target.
+   - **Doctor:** Protects one player, and may choose themselves. A house rule can stop the Doctor protecting the same person two nights in a row.
+   - **Detective:** Investigates one player and sees MAFIA or NOT MAFIA.
+   - **Villager, Hunter and Joker:** Leave an anonymous suspicion note.
+4. **Morning.** Put the phone in the middle. The app reveals who died, or says that no one did. It also shows an anonymous night recap, such as "The Doctor saved a life tonight", and the town mood from the suspicion notes.
+5. **Day.** Discuss against the timer, then vote someone out, either as a group on one screen or with a secret ballot passed around. Ties go back to the group.
+6. Keep playing nights and days. The town wins when every Mafia member is out. The Mafia wins when they equal or outnumber everyone else. The game over screen shows every role and a night-by-night game log, and Play Again keeps the same players.
 
-### Special roles
+**Special roles**
+- **Hunter (town):** When the Hunter dies, by night or by vote, they take one player down with them, chosen in front of everyone.
+- **Joker (plays alone):** Wins at once if the town votes them out. Being killed at night does not count.
 
-- **Hunter (town):** When the Hunter dies, by night or by vote, they publicly pick one player to take down with them.
-- **Joker (solo):** Wins if the town votes them out. Being killed at night does not count.
+**House rules:** reveal roles on elimination, discussion length, vote mode, night recap, vibration at the end of each turn (Android only) and a narrator voice, which is off by default. Under Advanced you can set how long each night turn holds the phone before Done unlocks. The default is 5 seconds. Names and settings are remembered on the phone.
 
-### Options
+## Building it yourself (optional)
 
-- Reveal roles on elimination
-- Discussion length
-- Vote mode
-- Night recap
-- Vibration at the end of each turn (Android only)
-- Narrator voice, off by default. It uses the device's own speech voices and prefers deep male voices with a slower rate.
-
-Player names and settings are remembered in the browser.
-
-## Building
-
-The source is a single React component, `src/App.jsx`, styled with Tailwind CSS and using lucide-react icons. The build bundles React, the icons and the generated CSS into one `index.html`, so the page needs nothing from a CDN.
+You only need this to work on the game's code on a computer. Requires [Node.js](https://nodejs.org) 18 or newer.
 
 ```sh
-npm install
-npm run build   # writes index.html
+npm install        # once, to download the tools
+npm run build      # builds dist/index.html, the whole game in one file
+npm run preview    # builds, then serves it at a local address to try in a browser
 ```
 
-| File | Purpose |
+`dist/index.html` is completely self-contained, so you can also open it directly or send it to someone.
+
+## Project layout
+
+| Path | What it is |
 | --- | --- |
-| `src/App.jsx` | The whole game: state, rules and screens |
-| `src/main.jsx` | Mounts the app |
-| `src/in.css` | Tailwind entry |
-| `template.html` | Page shell: fonts, noir background, meta tags |
-| `build.mjs` | Runs esbuild and Tailwind, then inlines both into `index.html` |
+| `src/App.jsx` | The game itself (React): rules, roles and every screen. |
+| `src/main.jsx` | Starts the app. |
+| `src/input.css`, `tailwind.config.js` | Styles (Tailwind CSS) and the noir background. |
+| `scripts/build.js` | Builds everything into `dist/index.html`. |
+| `.github/workflows/deploy.yml` | Rebuilds and publishes the game to GitHub Pages on every change. |
+
+If the live game does not update after a change, open the **Actions** tab. A red cross means the build failed, and you can click it to see the reason.
+
+## Undoing a change
+
+Every change is saved in the history, so nothing is ever lost. On the repository page, open **Commits**, pick the version you want, and copy the old file contents back, or run `git revert <commit>` on a computer. The game republishes automatically.
